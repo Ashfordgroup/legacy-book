@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Last Word Commission — A Private Book Commission</title>
+<meta name="description" content="A ghost-built book from your own recorded words: your philosophy, your war stories, your method. Three commissions: $6,500, $10,500, $15,000. Two commissions at a time. Six per year.">
+<style>
+  :root{
+    --ink:#16130e;
+    --paper:#f7f3ea;
+    --paper-2:#efe8d8;
+    --gold:#8a6d2f;
+    --gold-soft:#b49b57;
+    --muted:#5c5546;
+    --line:#d8cfb8;
+    --dark:#12100c;
+    --dark-2:#1c1913;
+    --cream:#f3eddd;
+    --cream-muted:#b9b09a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:Georgia,"Times New Roman",Times,serif;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  .sans{font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 28px}
+  .narrow{max-width:760px;margin:0 auto;padding:0 28px}
+
+  /* Masthead */
+  header{border-bottom:3px double var(--ink);padding:26px 0 20px;text-align:center}
+  .house{font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:.42em;text-transform:uppercase;color:var(--muted)}
+  .rule{width:54px;height:1px;background:var(--gold);margin:16px auto}
+
+  /* Hero */
+  .hero{padding:84px 0 72px;text-align:center}
+  .kicker{font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);margin-bottom:28px}
+  h1{font-size:clamp(44px,7.2vw,84px);line-height:1.04;font-weight:400;letter-spacing:-.01em}
+  h1 em{font-style:italic}
+  .hero .standfirst{max-width:640px;margin:34px auto 0;font-size:clamp(18px,2.4vw,22px);color:#332d21;font-style:italic}
+  .hero .limit{margin-top:38px;font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+  .hero .limit strong{color:var(--ink);font-weight:600}
+
+  /* Sections */
+  section{padding:72px 0}
+  .sec-head{text-align:center;margin-bottom:48px}
+  .sec-head .no{font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:14px}
+  h2{font-size:clamp(30px,4.4vw,44px);font-weight:400;line-height:1.15}
+  .lede{font-size:19px;color:#332d21}
+  .lede + .lede{margin-top:20px}
+  .dropcap::first-letter{font-size:3.4em;float:left;line-height:.82;padding:6px 12px 0 0;color:var(--gold)}
+  .hairline{border:none;border-top:1px solid var(--line);max-width:1060px;margin:0 auto}
+
+  /* Pull quote */
+  .pull{padding:64px 0;text-align:center}
+  .pull blockquote{font-size:clamp(26px,4vw,38px);font-style:italic;line-height:1.35;max-width:820px;margin:0 auto}
+  .pull cite{display:block;margin-top:22px;font-style:normal;font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+
+  /* Process */
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;border:1px solid var(--line)}
+  .step{padding:34px 30px;border-right:1px solid var(--line);background:#fbf8f1}
+  .step:last-child{border-right:none}
+  .step .num{font-size:40px;color:var(--gold-soft);font-style:italic;display:block;margin-bottom:12px}
+  .step h3{font-size:19px;font-weight:400;margin-bottom:10px}
+  .step p{font-size:15px;color:var(--muted)}
+
+  /* Tiers */
+  .tiers-dark{background:var(--dark);color:var(--cream)}
+  .tiers-dark .sec-head .no{color:var(--gold-soft)}
+  .tiers-dark h2{color:var(--cream)}
+  .tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:26px;align-items:stretch}
+  .tier{border:1px solid #3a352a;background:var(--dark-2);padding:42px 36px;display:flex;flex-direction:column}
+  .tier.featured{border-color:var(--gold);background:#211d14}
+  .tier .tier-no{font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:16px}
+  .tier h3{font-size:27px;font-weight:400;line-height:1.2}
+  .tier .price{font-size:46px;margin:22px 0 4px;letter-spacing:-.01em}
+  .tier .price-note{font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:12px;color:var(--cream-muted);letter-spacing:.08em;margin-bottom:26px}
+  .tier ul{list-style:none;flex:1}
+  .tier li{font-size:15.5px;padding:9px 0;border-top:1px solid #332e22;color:#e6dfc9}
+  .tier li:first-child{border-top:none}
+  .tier .scope{margin-top:24px;font-style:italic;font-size:14.5px;color:var(--cream-muted)}
+  .tiers-note{margin-top:36px;text-align:center;font-size:15px;color:var(--cream-muted);font-style:italic;max-width:680px;margin-left:auto;margin-right:auto}
+
+  /* Boundaries */
+  .bounds{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:34px 48px}
+  .bound h3{font-size:20px;font-weight:400;margin-bottom:8px}
+  .bound h3 span{color:var(--gold);font-style:italic;margin-right:8px}
+  .bound p{font-size:15.5px;color:var(--muted)}
+
+  /* FAQ */
+  details{border-top:1px solid var(--line);padding:20px 0}
+  details:last-of-type{border-bottom:1px solid var(--line)}
+  summary{font-size:19px;cursor:pointer;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";float:right;color:var(--gold);font-style:normal}
+  details p{margin-top:12px;font-size:16px;color:#3d372a;max-width:680px}
+
+  /* Enquiry */
+  .enquire{background:var(--paper-2);text-align:center}
+  .enquire p{max-width:620px;margin:20px auto 0;font-size:17px;color:#3d372a}
+  .enquire .how{margin-top:30px;font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);line-height:2}
+
+  footer{padding:44px 0 54px;text-align:center;border-top:3px double var(--ink)}
+  footer .f-house{font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:var(--muted)}
+  footer p{margin-top:14px;font-size:13.5px;color:var(--muted);font-style:italic;max-width:620px;margin-left:auto;margin-right:auto}
+  @media (max-width:640px){ .step{border-right:none;border-bottom:1px solid var(--line)} .step:last-child{border-bottom:none} section{padding:54px 0} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="house">A Private Publishing Commission</div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="narrow">
+    <div class="kicker">The Last Word Commission</div>
+    <h1>You built it.<br><em>Now put it on the record.</em></h1>
+    <p class="standfirst">A book built from your own recorded words — your philosophy, your war stories, your method — drafted in your voice, checked against your record, and produced to sit behind you on every call for the rest of your career.</p>
+    <p class="limit"><strong>Two commissions at a time</strong> &nbsp;·&nbsp; <strong>Six per year</strong> &nbsp;·&nbsp; When the year is full, intake closes</p>
+  </div>
+</div>
+
+<hr class="hairline">
+
+<section>
+  <div class="narrow">
+    <div class="sec-head">
+      <span class="no">I — The Position</span>
+      <h2>Everyone in your niche has content.<br>One person has the book.</h2>
+    </div>
+    <p class="lede dropcap">You have the record. You did the deals, took the calls, and made the decisions your competitors now describe as if they were obvious. They were not obvious. You made them, and the reasons you made them are the most valuable thing you own — and at present they exist nowhere except in your memory and in other people's imitations of you.</p>
+    <p class="lede">A book ends that. Not a pamphlet, not a collection of posts — the book: your argument for how your field should work, your account of what you did, and your method stated the way only its author can state it. Prospects read it before the first meeting. Peers cite it because it is there to be cited. It does not trend, and it does not expire.</p>
+    <p class="lede">The Last Word Commission builds that book from the only source that can author it: you, talking.</p>
+  </div>
+</section>
+
+<div class="pull">
+  <div class="narrow">
+    <blockquote>&ldquo;The book is not written about you. It is taken from you — session by session, story by story, in your own words.&rdquo;</blockquote>
+    <cite>How every commission begins</cite>
+  </div>
+</div>
+
+<hr class="hairline">
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="no">II — The Method</span>
+      <h2>You talk. The book is built.</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <span class="num">1</span>
+        <h3>The Interviews</h3>
+        <p>Four to six recorded voice sessions, scheduled around you: your philosophy, your defining decisions, the stories only you can tell, and the method you would teach if you taught.</p>
+      </div>
+      <div class="step">
+        <span class="num">2</span>
+        <h3>The Draft</h3>
+        <p>Your sessions are transcribed and structured into a real book, drafted in your voice from your own words. You approve the architecture before a chapter is written, and every chapter after.</p>
+      </div>
+      <div class="step">
+        <span class="num">3</span>
+        <h3>The Accuracy Pass</h3>
+        <p>Every name, date, figure, and claim in your stories is checked back with you. What you can stand behind stays, stated precisely. What you cannot comes out. Nothing is invented.</p>
+      </div>
+      <div class="step">
+        <span class="num">4</span>
+        <h3>The Edition</h3>
+        <p>Copyedited, proofread, and — at the upper tiers — designed and produced as print-ready files under your name and your accounts. You give the final signed approval before anything is produced.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tiers-dark">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="no">III — The Commissions</span>
+      <h2>Three commissions. No other menu.</h2>
+    </div>
+    <div class="tiers">
+
+      <div class="tier">
+        <div class="tier-no">Commission I</div>
+        <h3>The Manuscript</h3>
+        <div class="price">$6,500</div>
+        <div class="price-note">ONE-TIME &nbsp;·&nbsp; 50% TO RESERVE, 50% ON DELIVERY</div>
+        <ul>
+          <li>Private intake &amp; positioning session</li>
+          <li>4 recorded voice interview sessions</li>
+          <li>Full transcription of every session</li>
+          <li>Chapter architecture, approved by you first</li>
+          <li>Complete manuscript in your voice</li>
+          <li>Two full review rounds with you</li>
+          <li>Factual-accuracy pass on your whole record</li>
+          <li>Professional copyedit &amp; proofread</li>
+          <li>Finished manuscript in Word and PDF</li>
+        </ul>
+        <p class="scope">30,000–45,000 words. Yours outright — take it to any publisher or platform you choose.</p>
+      </div>
+
+      <div class="tier featured">
+        <div class="tier-no">Commission II</div>
+        <h3>The Published Edition</h3>
+        <div class="price">$10,500</div>
+        <div class="price-note">ONE-TIME &nbsp;·&nbsp; 50% TO RESERVE, 50% ON DELIVERY</div>
+        <ul>
+          <li>Everything in The Manuscript</li>
+          <li>6 recorded voice interview sessions</li>
+          <li>Custom cover design — two directions</li>
+          <li>Interior design &amp; typesetting to print specification</li>
+          <li>Print-ready PDF (paperback &amp; hardcover), EPUB &amp; Kindle files</li>
+          <li>ISBN guidance &amp; print-on-demand setup files for your accounts</li>
+          <li>Author biography &amp; back-cover copy, approved by you</li>
+          <li>One physical proof copy for your final inspection</li>
+        </ul>
+        <p class="scope">40,000–60,000 words. Produced to sit on a shelf next to anyone's.</p>
+      </div>
+
+      <div class="tier">
+        <div class="tier-no">Commission III</div>
+        <h3>The Launch Edition</h3>
+        <div class="price">$15,000</div>
+        <div class="price-note">ONE-TIME &nbsp;·&nbsp; 50% TO RESERVE, 50% ON DELIVERY</div>
+        <ul>
+          <li>Everything in The Published Edition</li>
+          <li>Platform book description — long &amp; short forms</li>
+          <li>One-page author media sheet</li>
+          <li>12 verbatim excerpt quote cards</li>
+          <li>6 announcement &amp; excerpt post drafts in your voice</li>
+          <li>3-email announcement sequence for your own list</li>
+          <li>Interview briefing pack — your 10 best questions, answered from your recordings</li>
+          <li>14-day launch checklist for you and your team</li>
+          <li>Priority interview scheduling</li>
+        </ul>
+        <p class="scope">The complete edition, and everything around it, handled. The assets are materials and preparation — placements and results are not sold here, at any price.</p>
+      </div>
+
+    </div>
+    <p class="tiers-note">You own the manuscript, the files, and all rights in the book, in full, on final payment. No royalties are taken. No revenue is shared. A commission typically runs ten to fourteen weeks, driven mainly by your review turnaround.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="no">IV — The Boundaries</span>
+      <h2>What this house will not do</h2>
+    </div>
+    <div class="bounds">
+      <div class="bound">
+        <h3><span>§1</span>Nothing is invented</h3>
+        <p>The book is built from your recordings and your materials. No achievement, client, figure, or credential is embellished into something it was not. If a story cannot be told truthfully, it is not told.</p>
+      </div>
+      <div class="bound">
+        <h3><span>§2</span>You approve the book</h3>
+        <p>No chapter is final until you have approved it, and nothing goes to production without your signed approval of the final manuscript. Your deletions are final.</p>
+      </div>
+      <div class="bound">
+        <h3><span>§3</span>No outcomes are promised</h3>
+        <p>No bestseller status, no sales, no speaking invitations, no media coverage is promised or implied by any commission — including the Launch Edition. A book is a statement of position. What it does in the world depends on the world.</p>
+      </div>
+      <div class="bound">
+        <h3><span>§4</span>The route is stated plainly</h3>
+        <p>Production is prepared for print-on-demand and self-publishing platforms under your accounts. This is not a traditional publishing deal and includes no publicist, paid advertising, or purchased reviews. Your files are yours to take to a publisher you separately engage.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="hairline">
+
+<section>
+  <div class="narrow">
+    <div class="sec-head">
+      <span class="no">V — Questions</span>
+      <h2>Asked, and answered straight</h2>
+    </div>
+
+    <details>
+      <summary>How much of my time does this take?</summary>
+      <p>The interview sessions in your commission — four or six sessions of up to ninety minutes — one architecture approval, and your review rounds. Talking is the job. Everything else is handled.</p>
+    </details>
+    <details>
+      <summary>Will it sound like me?</summary>
+      <p>It is drafted from your recorded words — your phrasing, your examples, your positions — and you approve every chapter. A passage that does not sound like you does not survive your review rounds.</p>
+    </details>
+    <details>
+      <summary>Who owns the book?</summary>
+      <p>You do. Manuscript, files, and all rights, in full, on final payment. Your recordings and transcripts are delivered to you at the close of the project and are never used for any other purpose.</p>
+    </details>
+    <details>
+      <summary>Can you get the book on bestseller lists or book me on stages?</summary>
+      <p>No — and no commission here claims otherwise. The Launch Edition prepares the materials that make those conversations easier for you or your team to have. The conversations, and their outcomes, are yours.</p>
+    </details>
+    <details>
+      <summary>Why only six commissions a year?</summary>
+      <p>Because each book is built from scratch around one person's record, and the standard does not scale past two at a time. It is a production fact, not a countdown timer.</p>
+    </details>
+    <details>
+      <summary>What if my stories involve other people or companies?</summary>
+      <p>That is what the accuracy pass is for. Names and claims involving third parties are reviewed with you and flagged where they carry risk; they are then anonymised, held to what you can substantiate, or removed — as you direct.</p>
+    </details>
+  </div>
+</section>
+
+<section class="enquire">
+  <div class="narrow">
+    <div class="sec-head" style="margin-bottom:0">
+      <span class="no">VI — Enquiries</span>
+      <h2>By application, not by checkout</h2>
+    </div>
+    <p>Commissions are accepted by application and conversation. Enquire with three things only: your name, your field, and the one thing the book must establish. Applications are answered in the order received, while intake is open.</p>
+    <p class="how">Two commissions at a time &nbsp;·&nbsp; Six per year &nbsp;·&nbsp; No waitlist discount</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-house">The Last Word Commission</div>
+    <p>A private book commission for founders and operators with a record worth stating. All books are built from the client's own recorded words and approved by the client before production. No outcomes are promised.</p>
+  </div>
+</footer>
+
+</body>
+</html>
